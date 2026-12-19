@@ -1,2 +1,21 @@
+# Dependências
 node_modules
+
+# Next.js
 .next
+out
+next-env.d.ts
+
+# Variáveis de ambiente (o exemplo, sem segredos, vai para o Git)
+.env*
+!.env.example
+
+# Configuração pessoal do Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
