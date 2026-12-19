@@ -56,7 +56,9 @@ export default function Home() {
         com valor concreto
       </h1>
       <Suspense
-        fallback={<Total numero="…" legenda="conteúdos publicados no TabNews" />}
+        fallback={
+          <Total numero="…" legenda="conteúdos publicados no TabNews" />
+        }
       >
         <TotalDeConteudos />
       </Suspense>
