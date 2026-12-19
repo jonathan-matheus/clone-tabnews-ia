@@ -1,0 +1,44 @@
+name: Lint e formatação
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Um novo push no mesmo pull request cancela a execução anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: ESLint e Prettier
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Os hooks do Git não são necessários aqui.
+      HUSKY: 0
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar as dependências
+        id: instalar
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      # Roda mesmo se o ESLint falhar, para mostrar todos os problemas de uma vez.
+      - name: Prettier
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npm run format:check
