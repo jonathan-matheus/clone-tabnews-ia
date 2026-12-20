@@ -64,6 +64,12 @@ jobs:
       - name: Instalar as dependências
         run: npm ci
 
-      # Faz o build, sobe o servidor, testa as páginas e desliga o servidor.
+      # Banco descartável, com as credenciais de exemplo.
+      - name: Subir o banco
+        run: |
+          cp .env.example .env.development
+          npm run db:up
+
+      # Faz o build, sobe o servidor, testa as páginas e as rotas e desliga o servidor.
       - name: Build e testes
         run: npm test
