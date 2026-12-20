@@ -7,6 +7,8 @@ const pool = new Pool({
   password: process.env.POSTGRES_PASSWORD,
   database: process.env.POSTGRES_DB,
   connectionTimeoutMillis: 5000,
+  // Em produção, a conexão passa pela internet: exige TLS com o nosso certificado.
+  ssl: process.env.POSTGRES_CA ? { ca: process.env.POSTGRES_CA } : false,
 });
 
 // Sem isto, a queda de uma conexão ociosa derrubaria o servidor.
