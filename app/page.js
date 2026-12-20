@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Confete from "./confete";
 
@@ -46,7 +47,15 @@ async function TotalDeConteudos() {
   );
 }
 
-export default function Home() {
+// Erro proposital para testar o CI: só acontece ao acessar a página, não no build.
+async function quebrarDeProposito() {
+  await connection();
+  throw new Error("Home quebrada de propósito");
+}
+
+export default async function Home() {
+  await quebrarDeProposito();
+
   return (
     <main>
       <Confete />
