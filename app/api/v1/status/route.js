@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const { rows } = await consultar(`
       SELECT
-        '0.0.0' AS version,
+        current_setting('server_version') AS version,
         current_setting('max_connections')::int AS max_connections,
         (
           SELECT count(*)::int

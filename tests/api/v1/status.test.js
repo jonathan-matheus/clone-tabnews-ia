@@ -45,7 +45,3 @@ test("GET /api/v1/status retorna a versão e as conexões do banco", async () =>
     database.max_connections,
   );
 });
-
-test("GET /api/v1/status responde sem verificar nada", async () => {
-  await fetch(url);
-});
