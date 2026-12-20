@@ -44,6 +44,9 @@ async function desligar(processo) {
   clearTimeout(forcar);
 }
 
+// O next start não lê o .env.development: carrega aqui, e o servidor e os testes herdam.
+process.loadEnvFile(new URL("../.env.development", import.meta.url));
+
 // Sobe o build de produção antes dos testes e o desliga no fim.
 export default async function iniciarServidor(projeto) {
   const porta = await buscarPortaLivre();

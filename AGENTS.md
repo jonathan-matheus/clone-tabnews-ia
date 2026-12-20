@@ -8,6 +8,7 @@ Clone do [TabNews](https://tabnews.com.br), projeto prático do [curso.dev](http
 - React
 - JavaScript, sem TypeScript
 - npm
+- PostgreSQL 19, no Docker (banco local)
 
 ## Comandos
 
@@ -15,7 +16,13 @@ Clone do [TabNews](https://tabnews.com.br), projeto prático do [curso.dev](http
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
-- `npm test`: faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor
+- `npm test`: faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor (precisa do banco no ar: `npm run db:up`)
+- `npm run db:up`: sobe o banco local e espera ele ficar pronto (credenciais no `.env.development`, criado a partir do `.env.example`)
+- `npm run db:down`: desliga o banco local, sem apagar os dados
 - `npm run lint`: analisa o código com o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação, sem alterar arquivos
+
+## Testes
+
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade, sem mocks. Os testes ficam em `tests/`, no caminho da rota (ex.: `/api/v1/status` em `tests/api/v1/status.test.js`).
