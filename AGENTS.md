@@ -8,6 +8,7 @@ Clone do [TabNews](https://tabnews.com.br), projeto prático do [curso.dev](http
 - React
 - JavaScript, sem TypeScript
 - npm
+- Node.js 26.15.1 (LTS), fixado no `.nvmrc`
 - PostgreSQL 19, no Docker (banco local)
 
 ## Comandos
